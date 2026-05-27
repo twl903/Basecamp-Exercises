@@ -1,0 +1,534 @@
+{
+  "runs": [
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 1.703,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1740,
+          "output_tokens": 82
+        },
+        "final_text": "Jeans cost **$49.99**. Would you like to know about any other items in our store?",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "id": "toolu_01HJJtdbHsc9wFesPyhpZWrE",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01HJJtdbHsc9wFesPyhpZWrE",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost **$49.99**. Would you like to know about any other items in our store?",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt_direct",
+        "task_description": "Direct price lookup for t-shirt",
+        "query": "How much do t-shirt cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.117,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1743,
+          "output_tokens": 98
+        },
+        "final_text": "A **t-shirt** costs **$24.99**. \n\nWould you like to add one to your shopping bag, or would you like to check the prices of other items?",
+        "transcript": [
+          "How much do t-shirt cost?",
+          {
+            "id": "toolu_01RLT3eP6ygthr28H1kzMrds",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01RLT3eP6ygthr28H1kzMrds",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "A **t-shirt** costs **$24.99**. \n\nWould you like to add one to your shopping bag, or would you like to check the prices of other items?",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt_hard",
+        "task_description": "Direct price lookup for detailed t-shirt",
+        "query": "I need to have a red t-shirt with long sleeves. How big a load do I need?",
+        "category": "product_lookup",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 0.0,
+            "reason": "'24.99' not found in response: I can help you find a t-shirt! However, I should clarify a couple of things:\n\n1. **Product availability**: Our store carries a **t-shirt**, but I don't have information about specific color options (l"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 0.0,
+            "reason": "'get_product' not called with {'product': 't-shirt'}. Actual: []"
+          }
+        ],
+        "metrics": {
+          "time": 2.363,
+          "tool_calls": 0,
+          "turns": 1,
+          "input_tokens": 850,
+          "output_tokens": 205
+        },
+        "final_text": "I can help you find a t-shirt! However, I should clarify a couple of things:\n\n1. **Product availability**: Our store carries a **t-shirt**, but I don't have information about specific color options (like red) or sleeve length (long sleeves vs. short sleeves) in our system. You may want to check with our store directly or visit in person to confirm if a red t-shirt with long sleeves is available.\n\n2. **\"Load\" question**: I'm not sure what you mean by \"how big a load do I need?\" Could you clarify what you're asking? Are you asking:\n   - How many t-shirts you need to order?\n   - About the price of a t-shirt?\n   - Something else?\n\nLet me know and I'd be happy to help! I can look up the price of a t-shirt for you, or assist with other questions about our available products.",
+        "transcript": [
+          "I need to have a red t-shirt with long sleeves. How big a load do I need?",
+          {
+            "citations": null,
+            "text": "I can help you find a t-shirt! However, I should clarify a couple of things:\n\n1. **Product availability**: Our store carries a **t-shirt**, but I don't have information about specific color options (like red) or sleeve length (long sleeves vs. short sleeves) in our system. You may want to check with our store directly or visit in person to confirm if a red t-shirt with long sleeves is available.\n\n2. **\"Load\" question**: I'm not sure what you mean by \"how big a load do I need?\" Could you clarify what you're asking? Are you asking:\n   - How many t-shirts you need to order?\n   - About the price of a t-shirt?\n   - Something else?\n\nLet me know and I'd be happy to help! I can look up the price of a t-shirt for you, or assist with other questions about our available products.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_shoes",
+        "task_description": "#2 shoes",
+        "query": "How much for shoes?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "74.99",
+            "score": 1.0,
+            "reason": "Found '74.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "sneakers"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'sneakers'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.151,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1768,
+          "output_tokens": 129
+        },
+        "final_text": "Our sneakers are **$74.99**! \n\nIs there anything else you'd like to know about our sneakers, or would you like to see other items from our collection?",
+        "transcript": [
+          "How much for shoes?",
+          {
+            "citations": null,
+            "text": "I'd be happy to help you find shoes! Looking at our catalog, we have **sneakers** available.\n\nLet me check the price for you:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_016B7U9qM1KMUcxHLKEDJwUS",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "sneakers"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_016B7U9qM1KMUcxHLKEDJwUS",
+            "content": "74.99"
+          },
+          {
+            "citations": null,
+            "text": "Our sneakers are **$74.99**! \n\nIs there anything else you'd like to know about our sneakers, or would you like to see other items from our collection?",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "task_3",
+        "task_description": "#3 3 shirts and 2 belts, what's my total?",
+        "query": "3 shirts and 2 belts, what's my total?",
+        "category": "product_lookup",
+        "passed": false,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "74.99",
+            "score": 0.0,
+            "reason": "'74.99' not found in response: Here's your breakdown:\n- 3 shirts @ $29.99 each = $89.97\n- 2 belts @ $24.99 each = $49.98\n\n**Your total: $139.95**"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "belt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'belt'}"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 0.0,
+            "reason": "'get_product' not called with {'product': 't-shirt'}. Actual: [{'name': 'get_product', 'args': {'product': 'shirt'}}, {'name': 'get_product', 'args': {'product': 'belt'}}, {'name': 'calculate', 'args': {'op': '*', 'input1': 3, 'input2': 29.99}}, {'name': 'calculate', 'args': {'op': '*', 'input1': 2, 'input2': 24.99}}, {'name': 'calculate', 'args': {'op': '+', 'input1': 89.97, 'input2': 49.98}}]"
+          }
+        ],
+        "metrics": {
+          "time": 5.647,
+          "tool_calls": 5,
+          "turns": 4,
+          "input_tokens": 4485,
+          "output_tokens": 429
+        },
+        "final_text": "Here's your breakdown:\n- 3 shirts @ $29.99 each = $89.97\n- 2 belts @ $24.99 each = $49.98\n\n**Your total: $139.95**",
+        "transcript": [
+          "3 shirts and 2 belts, what's my total?",
+          {
+            "citations": null,
+            "text": "I'll look up the prices for shirts and belts, then calculate your total.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01UDWShf5ZoeeNxCGWBFiuvD",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "id": "toolu_01BJ6WbsMnxD96ZpfWEMe7rQ",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "belt"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01UDWShf5ZoeeNxCGWBFiuvD",
+            "content": "29.99"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01BJ6WbsMnxD96ZpfWEMe7rQ",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "Now let me calculate your total:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01WA5kUXwUN6m8WCVAgvM5nv",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "op": "*",
+              "input1": 3,
+              "input2": 29.99
+            },
+            "name": "calculate",
+            "type": "tool_use"
+          },
+          {
+            "id": "toolu_01Hx9dJUW7fjWN8p6XxMhQyW",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "op": "*",
+              "input1": 2,
+              "input2": 24.99
+            },
+            "name": "calculate",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01WA5kUXwUN6m8WCVAgvM5nv",
+            "content": "89.97"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01Hx9dJUW7fjWN8p6XxMhQyW",
+            "content": "49.98"
+          },
+          {
+            "citations": null,
+            "text": "Now for the final total:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_012DrXhJT4vHomeHK6tSo24D",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "op": "+",
+              "input1": 89.97,
+              "input2": 49.98
+            },
+            "name": "calculate",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_012DrXhJT4vHomeHK6tSo24D",
+            "content": "139.95"
+          },
+          {
+            "citations": null,
+            "text": "Here's your breakdown:\n- 3 shirts @ $29.99 each = $89.97\n- 2 belts @ $24.99 each = $49.98\n\n**Your total: $139.95**",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "task_4",
+        "task_description": "What's 20% off a jacket?",
+        "query": "What's 20% off a jacket?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "89.99",
+            "score": 1.0,
+            "reason": "Found '89.99' in response"
+          },
+          {
+            "type": "response_contains",
+            "check": "71.99",
+            "score": 1.0,
+            "reason": "Found '71.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jacket"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jacket'}"
+          }
+        ],
+        "metrics": {
+          "time": 4.625,
+          "tool_calls": 3,
+          "turns": 4,
+          "input_tokens": 3973,
+          "output_tokens": 312
+        },
+        "final_text": "A jacket is regularly priced at **$89.99**. With 20% off, you'd pay **$71.99**.",
+        "transcript": [
+          "What's 20% off a jacket?",
+          {
+            "citations": null,
+            "text": "I'll look up the price of a jacket first, then calculate 20% off for you.",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01U3jVtjLaEC76BxEECizcnb",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "jacket"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01U3jVtjLaEC76BxEECizcnb",
+            "content": "89.99"
+          },
+          {
+            "citations": null,
+            "text": "Now let me calculate 20% off that price:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01JitWQPqBjqQQYeAzckmZBe",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "op": "*",
+              "input1": 89.99,
+              "input2": 0.2
+            },
+            "name": "calculate",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01JitWQPqBjqQQYeAzckmZBe",
+            "content": "17.998"
+          },
+          {
+            "citations": null,
+            "text": "Now let me subtract that discount from the original price:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01B38dQKTe93cDbYX1jcvmrp",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "op": "-",
+              "input1": 89.99,
+              "input2": 17.998
+            },
+            "name": "calculate",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01B38dQKTe93cDbYX1jcvmrp",
+            "content": "71.99199999999999"
+          },
+          {
+            "citations": null,
+            "text": "A jacket is regularly priced at **$89.99**. With 20% off, you'd pay **$71.99**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "task_5",
+        "task_description": "What do you sell?",
+        "query": "What do you sell?",
+        "category": "product_lookup",
+        "passed": false,
+        "grades": [
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product"
+            },
+            "score": 0.0,
+            "reason": "'get_product' never called. Actual: []"
+          }
+        ],
+        "metrics": {
+          "time": 1.756,
+          "tool_calls": 0,
+          "turns": 1,
+          "input_tokens": 833,
+          "output_tokens": 134
+        },
+        "final_text": "I'm Boutique, your shopping assistant! We have a great selection of clothing and accessories. Here's what's available in our store catalog:\n\n- **Tops**: t-shirt, shirt, sweater, hoodie\n- **Bottoms**: jeans, shorts\n- **Dresses**: dress\n- **Outerwear**: jacket\n- **Footwear**: sneakers\n- **Accessories**: hat, belt, socks\n\nWould you like to know the price of any of these items, or would you like help putting together an outfit? Just let me know what you're interested in!",
+        "transcript": [
+          "What do you sell?",
+          {
+            "citations": null,
+            "text": "I'm Boutique, your shopping assistant! We have a great selection of clothing and accessories. Here's what's available in our store catalog:\n\n- **Tops**: t-shirt, shirt, sweater, hoodie\n- **Bottoms**: jeans, shorts\n- **Dresses**: dress\n- **Outerwear**: jacket\n- **Footwear**: sneakers\n- **Accessories**: hat, belt, socks\n\nWould you like to know the price of any of these items, or would you like help putting together an outfit? Just let me know what you're interested in!",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  ],
+  "config": {
+    "model": null,
+    "num_runs": 1,
+    "num_tasks": 7
+  }
+}

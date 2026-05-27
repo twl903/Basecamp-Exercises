@@ -1,0 +1,190 @@
+{
+  "runs": [
+    [
+      {
+        "task_id": "price_jeans",
+        "task_description": "Direct price lookup for jeans",
+        "query": "How much do jeans cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "49.99",
+            "score": 1.0,
+            "reason": "Found '49.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "jeans"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 'jeans'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.002,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1740,
+          "output_tokens": 68
+        },
+        "final_text": "Jeans cost **$49.99**.",
+        "transcript": [
+          "How much do jeans cost?",
+          {
+            "id": "toolu_013vC5qgc21Keu7uo5tVNPKM",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "jeans"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_013vC5qgc21Keu7uo5tVNPKM",
+            "content": "49.99"
+          },
+          {
+            "citations": null,
+            "text": "Jeans cost **$49.99**.",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt1",
+        "task_description": "Direct price lookup for t-shirt",
+        "query": "How much do t-shirt cost?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 2.056,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1743,
+          "output_tokens": 89
+        },
+        "final_text": "A t-shirt costs **$24.99**. \n\nWould you like to know about any other products or add this to your order?",
+        "transcript": [
+          "How much do t-shirt cost?",
+          {
+            "id": "toolu_016WxEWc1CPJM6dqV9dNesZH",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_016WxEWc1CPJM6dqV9dNesZH",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "A t-shirt costs **$24.99**. \n\nWould you like to know about any other products or add this to your order?",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "task_id": "price_tshirt1",
+        "task_description": "Direct price lookup for detailed t-shirt",
+        "query": "I need to have a red t-shirt with long sleeves. How big a load do I need?",
+        "category": "product_lookup",
+        "passed": true,
+        "grades": [
+          {
+            "type": "response_contains",
+            "check": "24.99",
+            "score": 1.0,
+            "reason": "Found '24.99' in response"
+          },
+          {
+            "type": "tool_use",
+            "check": {
+              "tool_name": "get_product",
+              "arguments": {
+                "product": "t-shirt"
+              }
+            },
+            "score": 1.0,
+            "reason": "Tool 'get_product' called with matching args: {'product': 't-shirt'}"
+          }
+        ],
+        "metrics": {
+          "time": 3.922,
+          "tool_calls": 1,
+          "turns": 2,
+          "input_tokens": 1846,
+          "output_tokens": 259
+        },
+        "final_text": "We have t-shirts available for $24.99. You'd need to check with our store directly or visit in person to confirm if we have a red t-shirt with long sleeves in stock, as I don't have access to those specific details.\n\n2. **\"How big a load do I need?\"**: I'm not quite sure what you mean by \"load.\" Could you clarify? Are you asking about:\n   - How many t-shirts you need?\n   - The total cost?\n   - Something else?\n\nLet me know and I'll be happy to help!",
+        "transcript": [
+          "I need to have a red t-shirt with long sleeves. How big a load do I need?",
+          {
+            "citations": null,
+            "text": "I'd be happy to help you find a t-shirt! However, I should clarify a couple of things:\n\n1. **Red color and long sleeves**: Unfortunately, I can only look up prices for products in our standard catalog, and I don't have information about specific colors or sleeve lengths available. Let me check the price of our t-shirt:",
+            "type": "text"
+          },
+          {
+            "id": "toolu_01PEpLpeZD5SYfApKG5VkY8q",
+            "caller": {
+              "type": "direct"
+            },
+            "input": {
+              "product": "t-shirt"
+            },
+            "name": "get_product",
+            "type": "tool_use"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "toolu_01PEpLpeZD5SYfApKG5VkY8q",
+            "content": "24.99"
+          },
+          {
+            "citations": null,
+            "text": "We have t-shirts available for $24.99. You'd need to check with our store directly or visit in person to confirm if we have a red t-shirt with long sleeves in stock, as I don't have access to those specific details.\n\n2. **\"How big a load do I need?\"**: I'm not quite sure what you mean by \"load.\" Could you clarify? Are you asking about:\n   - How many t-shirts you need?\n   - The total cost?\n   - Something else?\n\nLet me know and I'll be happy to help!",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  ],
+  "config": {
+    "model": null,
+    "num_runs": 1,
+    "num_tasks": 3
+  }
+}
